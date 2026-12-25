@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="id">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="theme-color" content="#fffdf2">
+	<link rel="icon" type="image/png" href="Picture2002.png">
+	<meta name="description" content="Hubungi Baker Old melalui formulir pesan atau kunjungi kami di Jakarta.">
+	<title>Kontak Baker Old | Roti baik, hari baik</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="styles.css">
+	<script src="script.js" defer></script>
+</head>
+<body>
+	<header class="site-header">
+		<a class="brand" href="home.html" aria-label="Baker Old, halaman utama"><img class="brand-logo" src="Picture2002.png" alt="Logo Baker Old"><span class="brand-wordmark">Baker Old<small>ROTI BAIK, HARI BAIK</small></span></a>
+		<button class="menu-toggle" type="button" aria-label="Buka menu" aria-expanded="false"><span></span><span></span></button>
+		<nav class="main-nav" aria-label="Navigasi utama">
+			<a href="home.html">Home</a><a href="about.html">About</a><a href="home.html#menu-unggulan">Menu</a><a class="active" href="contact.html">Contact</a>
+		</nav>
+	</header>
+
+	<main>
+		<section class="contact-heading wrap"><p class="eyebrow"><span class="eyebrow-dot"></span> KONTAK BAKER OLD</p><h1>Mari berbincang.</h1><p class="hero-intro">Ada pertanyaan, masukan, atau ingin menyapa? Tinggalkan pesan untuk tim Baker Old.</p></section>
+		<section class="contact-layout wrap">
+			<div class="contact-details">
+				<div class="contact-detail"><span class="detail-number">01 · LOKASI</span><p>Jakarta, Indonesia</p></div>
+				<div class="contact-detail"><span class="detail-number">02 · JAM BUKA</span><p>Selasa–Minggu<br>07.00–17.00</p></div>
+				<div class="contact-detail"><span class="detail-number">03 · PESAN</span><p>Gunakan formulir ini untuk menghubungi kami.</p></div>
+				<figure class="contact-map"><img src="assets/grab-menu/original.webp" alt="Roti Original Baker Old" loading="lazy"><span>BAKER OLD · JAKARTA, INDONESIA</span></figure>
+			</div>
+			<form class="contact-form" id="contact-form">
+				<p class="eyebrow">KIRIM PESAN</p><h2>Ada yang ingin disampaikan?</h2>
+				<div class="form-row"><div><label for="contact-name">Nama</label><input id="contact-name" name="name" type="text" maxlength="100" autocomplete="name" placeholder="Nama lengkap" required></div><div><label for="contact-email">Email</label><input id="contact-email" name="email" type="email" maxlength="254" autocomplete="email" placeholder="nama@email.com" required></div></div>
+				<label for="contact-topic">Topik</label><select id="contact-topic" name="topic" required><option value="" selected disabled>Pilih topik pesan</option><option>Pertanyaan umum</option><option>Kerja sama</option><option>Masukan</option></select>
+				<label for="contact-message">Pesan</label><textarea id="contact-message" name="message" maxlength="2000" placeholder="Tulis pesanmu di sini" required></textarea>
+				<button class="button button-dark form-submit" type="submit">Kirim pesan <span aria-hidden="true">→</span></button>
+				<p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+				<p class="form-privacy">Pesan demo disimpan di browser ini. Pesan akan dikirim ke database jika koneksi Supabase sudah diatur.</p>
+			</form>
+		</section>
+	</main>
+
+	<footer class="site-footer"><div class="footer-main"><a class="brand brand-light" href="home.html" aria-label="Baker Old, halaman utama"><img class="brand-logo" src="Picture2002.png" alt="Logo Baker Old"><span class="brand-wordmark">Baker Old<small>ROTI BAIK, HARI BAIK</small></span></a><p>Roti yang baik selalu punya cerita.<br>Kami senang bisa jadi bagian ceritamu.</p><div class="footer-links"><a href="home.html#menu-unggulan">Menu</a><a href="about.html">Tentang kami</a><a href="home.html">Beranda</a></div></div><div class="footer-bottom"><span>© 2026 Baker Old. Dibuat dengan sabar.</span><span>Jakarta, Indonesia · Selasa–Minggu, 07.00–17.00</span></div></footer>
+</body>
+</html>

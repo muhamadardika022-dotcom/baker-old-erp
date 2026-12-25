@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Migrasi data lokal · Baker Old</title>
+  <style>
+    body{max-width:640px;margin:48px auto;padding:0 20px;font:16px/1.5 Arial,sans-serif;color:#302820}
+    form{display:grid;gap:12px}label{display:grid;gap:5px}input,button{padding:10px;font:inherit}
+    button{cursor:pointer}#migration-status{min-height:24px}
+  </style>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js" defer></script>
+  <script src="firebase-config.js" defer></script>
+  <script src="migrate-local.js" defer></script>
+</head>
+<body>
+  <h1>Migrasi MySQL lokal ke Firestore</h1>
+  <p>Gunakan hanya dari komputer yang menjalankan XAMPP/PHP lokal. Data akan ditulis ke Firebase setelah login owner. Data akun/password lama tidak ikut dipindahkan.</p>
+  <form id="migration-form">
+    <label>Email owner<input name="email" type="email" autocomplete="username" required></label>
+    <label>Kata sandi Firebase<input name="password" type="password" autocomplete="current-password" required></label>
+    <label><span><input name="overwrite" type="checkbox"> Izinkan mengganti state yang sudah ada di Firestore</span></label>
+    <button type="submit">Mulai migrasi</button>
+  </form>
+  <p id="migration-status" role="status"></p>
+</body>
+</html>

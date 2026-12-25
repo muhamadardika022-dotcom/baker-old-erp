@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fffdf2">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/png" href="Picture2002.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="workspace.css">
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js" defer></script>
+  <script src="firebase-config.js?v=20261225-1028" defer></script>
+  <script src="script.js?v=20261225-1028" defer></script>
+  <title>Workspace Staf | Baker Old</title>
+</head>
+<body class="workspace-page">
+  <section id="login-screen" class="login-screen" aria-labelledby="login-title">
+    <div class="login-brand-row">
+      <a class="workspace-brand" href="workspace.html" aria-label="Baker Old, halaman utama workspace"><img src="Picture2002.png" alt=""><span>Baker Old<small>WORKSPACE STAF</small></span></a>
+    </div>
+    <div class="login-content">
+      <div class="login-copy">
+        <p class="eyebrow">RUANG KERJA INTERNAL</p>
+        <h1 id="login-title">Selamat datang<br><em>kembali.</em></h1>
+        <p>Masuk untuk melanjutkan operasional Baker Old.</p>
+      </div>
+      <form id="login-form" class="login-form">
+        <p class="section-overline">AKUN STAF</p>
+        <label for="login-username">Username atau email</label>
+        <input id="login-username" name="identity" autocomplete="username" required>
+        <label for="login-password">Kata sandi</label>
+        <div class="password-field"><input id="login-password" name="password" type="password" autocomplete="current-password" required><button id="toggle-password-visibility" type="button" aria-label="Tampilkan kata sandi" title="Tampilkan kata sandi" aria-pressed="false">Lihat</button></div>
+        <p id="login-error" class="login-message is-error" role="alert" hidden>Username/email atau kata sandi belum cocok.</p>
+        <p id="login-notice" class="login-message" role="status" hidden></p>
+        <label class="remember-option"><input id="remember-me" type="checkbox"><span>Ingat saya di perangkat ini</span></label>
+        <button class="workspace-submit" type="submit">Masuk ke workspace <span aria-hidden="true">→</span></button>
+        <a id="forgot-password-link" class="forgot-link" href="#password-recovery-dialog">Lupa kata sandi?</a>
+        <button id="owner-registration" class="forgot-link" type="button">Buat akun owner pertama kali</button>
+        <button id="cashier-registration" class="forgot-link" type="button">Buat akun kasir demo pertama kali</button>
+      </form>
+    </div>
+    <footer class="login-footer"><span>Akses khusus untuk tim Baker Old</span></footer>
+  </section>
+
+  <dialog id="password-recovery-dialog" class="recovery-dialog">
+    <form id="recovery-form" class="recovery-form">
+      <div class="dialog-heading"><div><p class="eyebrow">PEMULIHAN AKUN</p><h2>Atur kata sandi</h2></div><button id="recovery-close" class="icon-close" type="button" aria-label="Tutup">×</button></div>
+      <label for="recovery-email">Email akun</label>
+      <input id="recovery-email" name="email" type="email" autocomplete="email" required>
+      <p id="recovery-feedback" class="login-message is-error" role="alert" hidden></p>
+      <button class="workspace-submit" type="submit">Kirim tautan reset</button>
+      <p class="recovery-note">Firebase akan mengirim tautan reset ke email akun.</p>
+    </form>
+  </dialog>
+
+  <div class="erp-shell" hidden>
+    <header class="workspace-topbar">
+      <a class="workspace-brand" href="workspace.html" aria-label="Baker Old, halaman utama workspace"><img src="Picture2002.png" alt=""><span>Baker Old<small>WORKSPACE STAF</small></span></a>
+      <div class="topbar-account"><span class="workspace-date" id="today-label"></span><span class="account-mark" id="account-mark" aria-hidden="true"></span><span class="account-copy"><strong id="account-name"></strong><small id="account-role"></small></span><button id="logout-button" class="logout-button" type="button">Keluar</button></div>
+    </header>
+    <div class="workspace-layout">
+      <aside class="workspace-sidebar">
+        <div class="sidebar-heading"><span class="user-avatar" id="user-avatar" aria-hidden="true"></span><div><span class="section-overline">PANEL TIM</span><strong>Operasional toko</strong></div></div>
+        <nav id="role-nav" class="role-nav" aria-label="Navigasi workspace"></nav>
+      </aside>
+      <main class="workspace-main">
+        <header class="workspace-heading"><div><p class="eyebrow">BAKER OLD · WORKSPACE</p><h1 id="workspace-title"></h1></div><span class="workspace-live"><i></i> Sistem lokal aktif</span></header>
+        <div id="workspace-content" class="workspace-content"></div>
+      </main>
+    </div>
+  </div>
+  <dialog id="receipt-dialog" class="receipt-dialog" aria-labelledby="receipt-title">
+    <div class="receipt-card">
+      <div class="receipt-header"><div><p class="eyebrow">STRUK PEMBAYARAN</p><h2 id="receipt-title">Baker Old</h2></div><button id="receipt-close" class="icon-close" type="button" aria-label="Tutup struk">×</button></div>
+      <div id="receipt-content" class="receipt-content"></div>
+      <div class="receipt-actions"><button id="receipt-print" class="button button-dark" type="button">Cetak struk</button><button id="receipt-done" class="button button-outline" type="button">Kembali ke workspace</button></div>
+    </div>
+  </dialog>
+  <div id="toast" class="workspace-toast" role="status" aria-live="polite"></div>
+</body>
+</html>
